@@ -4225,3 +4225,129 @@ nav a:hover {
     background: #35d995;
     box-shadow: 0 0 7px rgba(53, 217, 149, 0.35);
 }
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.nav-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+    background: rgba(15, 30, 55, 0.65);
+    color: #dbeafe;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.nav-icon-btn i {
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+.nav-icon-btn:hover {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(96, 165, 250, 0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.15);
+}
+
+@media (max-width: 600px) {
+    .nav-actions {
+        gap: 5px;
+    }
+
+    .nav-icon-btn {
+        padding: 9px;
+        gap: 5px;
+        font-size: 11px;
+    }
+}
+
+
+#orderHistoryModal .modal-box {
+    width: min(480px, 100%);
+    background: linear-gradient(145deg, #0c1930, #101f3b);
+    border: 1px solid rgba(96, 165, 250, .2);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .45);
+    animation: historyAppear .35s ease;
+}
+
+#orderHistoryModal h2 {
+    color: #eff6ff;
+    margin-bottom: 8px;
+}
+
+.history-card {
+    padding: 17px;
+    margin-top: 14px;
+    border: 1px solid rgba(148, 163, 184, .16);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .035);
+    transition: .25s ease;
+}
+
+.history-card:hover {
+    border-color: rgba(96, 165, 250, .5);
+    background: rgba(59, 130, 246, .08);
+    transform: translateY(-2px);
+}
+
+.history-top,
+.history-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.history-top strong {
+    color: #bfdbfe;
+    font-size: 13px;
+}
+
+.history-status {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, .1);
+    border: 1px solid rgba(245, 158, 11, .2);
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 10px;
+}
+
+.history-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 14px 0;
+}
+
+.history-bottom strong {
+    color: #60a5fa;
+    font-size: 17px;
+}
+
+.history-bottom .btn {
+    padding: 9px 14px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+@keyframes historyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
