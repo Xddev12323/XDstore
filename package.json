@@ -1,0 +1,13 @@
+
+{
+  "name": "xdstore",
+  "version": "1.0.0",
+  "description": "XDstore Online Shop",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
