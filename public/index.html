@@ -26,19 +26,24 @@
     <a href="#testimoni">Testimoni</a>
     <a href="#reviews">Reviews</a>
 </nav>
-        <div class="nav-actions">
-    <button class="btn btn-outline"
-        onclick="openLogin()"
-        id="accountButton">
-        Login
+       
+<div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openLogin()" id="accountButton">
+        <i class="fa-solid fa-user"></i>
+        <span>Login</span>
     </button>
 
-    <button class="btn btn-outline order-check-btn"
-        onclick="openOrderCheck()">
+    <button class="nav-icon-btn" onclick="openOrderCheck()">
         <i class="fa-solid fa-box"></i>
-        Cek Order
+        <span>Cek Order</span>
+    </button>
+
+    <button class="nav-icon-btn" onclick="openOrderHistory()">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Riwayat</span>
     </button>
 </div>
+
 </header>
 
     <main>
@@ -882,23 +887,66 @@
             <input id="buyerName" placeholder="Nama lengkap">
             <label>Nomor WhatsApp</label>
             <input id="buyerPhone" type="tel" placeholder="08xxxxxxxxxx">
-            <label>Alamat pengiriman</label>
             <label>Alamat Email</label>
 <input
     id="buyerEmail"
     type="email"
     placeholder="contoh@email.com"
     required
->
+    >
             <label>Metode pembayaran</label>
+
 <select id="paymentMethod">
-    <option value="Transfer bank (simulasi)">Transfer bank (simulasi)</option>
-    <option value="E-wallet (simulasi)">E-wallet (simulasi)</option>
+    <option value="QRIS">QRIS</option>
 </select>
-            <button class="btn btn-primary full-button" onclick="checkout()">Buat Pesanan</button>
+
+                        <button class="btn btn-primary full-button" onclick="checkout()">Buat Pesanan</button>
             <p class="hint">Pembayaran pada website ini masih berupa simulasi.</p>
+
         </div>
     </div>
+
+    <!-- QRIS PAYMENT MODAL -->
+    <div class="modal" id="qrisModal">
+        <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">×</button>
+
+        <span class="eyebrow">PEMBAYARAN</span>
+        <h2>Scan QRIS</h2>
+
+        <p>Silakan scan QRIS berikut untuk membayar pesanan.</p>
+
+        <img
+            src="/assets/Qris.jpeg"
+            alt="QRIS XDstore"
+            style="width:100%; max-width:280px; display:block; margin:20px auto;"
+        >
+        <h3 id="qrisTotal">Rp0</h3>
+        <p>Nomor Pesanan: <strong id="qrisOrderId">-</strong></p>
+        <p>Tanggal Pesanan: <strong id="qrisDate">-</strong></p>
+        <p>Status: <strong>Menunggu Pembayaran</strong></p>
+        <p class="hint">
+            Setelah membayar, kirim bukti pembayaran kepada admin XDstore.
+            Pesanan akan diproses setelah pembayaran diverifikasi.
+        </p>
+    </div>
+</div>
+    </div>
+
+
+<!-- ORDER HISTORY MODAL -->
+<div class="modal" id="orderHistoryModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">×</button>
+
+        <span class="eyebrow">YOUR ACTIVITY</span>
+        <h2>Riwayat Pesanan</h2>
+        <p class="hint">Lihat pesanan dan lanjutkan pembayaran yang belum selesai.</p>
+
+        <div id="orderHistoryList"></div>
+    </div>
+</div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
