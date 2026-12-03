@@ -308,6 +308,76 @@ function closeModal() {
     });
 }
 
+
+function openOrderHistory() {
+    const modal = document.getElementById("orderHistoryModal");
+    const list = document.getElementById("orderHistoryList");
+
+    const orders = loadJSON("xd_orders", []);
+
+    if (!orders.length) {
+        list.innerHTML = `
+            <div class="empty-cart">
+                <i class="fa-solid fa-box-open"></i>
+                <p>Belum ada riwayat pesanan.</p>
+            </div>
+        `;
+    } else {
+        list.innerHTML = orders.slice().reverse().map(order => `
+            <div class="history-card">
+                <div class="history-top">
+                    <strong>${order.id}</strong>
+                    <span class="history-status">${order.status}</span>
+                </div>
+
+                <p>${order.items.map(item =>
+                    `${item.name} × ${item.qty}`
+                ).join("<br>")}</p>
+
+                <div class="history-bottom">
+                    <strong>${rupiah(order.total)}</strong>
+                    <button class="btn btn-primary"
+                        onclick="continueOrder('${order.id}')">
+                        Lanjutkan
+                    </button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    modal.style.display = "flex";
+}
+
+
+function continueOrder(orderId) {
+    const orders = loadJSON("xd_orders", []);
+    const order = orders.find(item => item.id === orderId);
+
+    if (!order) {
+        alert("Pesanan tidak ditemukan.");
+        return;
+    }
+
+    if (order.status !== "Menunggu verifikasi pembayaran") {
+        alert("Pesanan ini tidak sedang menunggu pembayaran.");
+        return;
+    }
+
+    document.getElementById("qrisTotal").textContent =
+        rupiah(order.total);
+
+    document.getElementById("qrisOrderId").textContent =
+        order.id;
+
+    document.getElementById("qrisDate").textContent =
+        new Date(order.date).toLocaleString("id-ID");
+
+    closeModal();
+
+    document.getElementById("qrisModal").style.display = "flex";
+}
+
+
 function login() {
     const username = document.getElementById("username").value.trim();
     const email = document.getElementById("email").value.trim();
@@ -552,6 +622,7 @@ function openCheckout() {
 
 
 
+
 function checkout() {
     if (!directOrder && !cart.length) {
         alert("Belum ada produk yang dipilih.");
@@ -560,19 +631,18 @@ function checkout() {
 
     const name = document.getElementById("buyerName").value.trim();
     const phone = document.getElementById("buyerPhone").value.trim();
-    const address = document.getElementById("buyerAddress").value.trim();
+    const email = document.getElementById("buyerEmail").value.trim();
     const payment = document.getElementById("paymentMethod").value;
 
-    if (!name || !phone || !address) {
-        alert("Lengkapi nama penerima, nomor WhatsApp, dan alamat.");
-        return;
-    }
-
+    if (!name || !phone || !email) {
+    alert("Lengkapi nama, WhatsApp, dan email.");
+    return;
+}
     let orderItems = [];
 
     if (directOrder) {
         const product = products.find(
-            p => p.id === directOrder.id
+            p => String(p.id) === String(directOrder.id)
         );
 
         if (!product) {
@@ -585,16 +655,15 @@ function checkout() {
             name: product.name,
             price: product.price,
             qty: directOrder.qty,
-            version: directOrder.version,
+            version: directOrder.version || null,
             fileKey: directOrder.version
                 ? `${product.name}-${directOrder.version}`
                 : null
         });
-
     } else {
         orderItems = cart.map(item => {
             const product = products.find(
-                p => p.id === item.id
+                p => String(p.id) === String(item.id)
             );
 
             return {
@@ -620,21 +689,19 @@ function checkout() {
     const order = {
         id: "XD" + Date.now(),
         buyer: name,
-        phone: phone,
-        address: address,
-        payment: payment,
+        phone,
+        email,
+       
+        payment,
         items: orderItems,
-        total: total,
+        total,
         date: new Date().toISOString(),
-        status: "Menunggu pembayaran (simulasi)"
+        status: "Menunggu verifikasi pembayaran"
     };
 
     orders.push(order);
 
-    localStorage.setItem(
-        "xd_orders",
-        JSON.stringify(orders)
-    );
+    localStorage.setItem("xd_orders", JSON.stringify(orders));
 
     if (!directOrder) {
         cart = [];
@@ -646,14 +713,20 @@ function checkout() {
 
     closeModal();
 
-    alert(
-        "Pesanan berhasil dibuat!\n" +
-        "Nomor pesanan: " + order.id +
-        "\nTotal: " + rupiah(total) +
-        "\nMetode: " + payment +
-        "\n\nPembayaran masih berupa simulasi."
-    );
+   
+document.getElementById("qrisTotal").textContent = rupiah(total);
+
+document.getElementById("qrisOrderId").textContent = order.id;
+
+document.getElementById("qrisDate").textContent =
+    new Date(order.date).toLocaleString("id-ID");
+
+document.getElementById("qrisModal").style.display = "flex";
+document.getElementById("qrisModal").style.visibility = "visible";
+document.getElementById("qrisModal").style.opacity = "1";
+
 }
+
 
 
 // =================================
