@@ -29,106 +29,108 @@ button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
+/* XDSTORE MINIMAL NAVY SKY */
 .sky {
     position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 80% 15%, #174b82 0%, transparent 35%),
-        radial-gradient(ellipse at 15% 70%, #102d58 0%, transparent 40%),
-        linear-gradient(145deg, #030b1d, #071b3c 55%, #102b50);
+        radial-gradient(
+            ellipse at 75% 15%,
+            rgba(30, 75, 125, 0.22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 15% 85%,
+            rgba(20, 55, 100, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #030916,
+            #07162c 55%,
+            #091a32
+        );
 }
 
-.stars, .stars::before, .stars::after {
+.sky::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    top: -250px;
+    right: -150px;
+    border-radius: 50%;
+    background: rgba(44, 110, 180, 0.12);
+    filter: blur(100px);
+    animation: softGlow 18s ease-in-out infinite alternate;
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    bottom: -250px;
+    left: -150px;
+    border-radius: 50%;
+    background: rgba(30, 75, 135, 0.10);
+    filter: blur(100px);
+    animation: softGlow 24s ease-in-out infinite alternate-reverse;
+}
+
+.stars,
+.stars::before,
+.stars::after {
     position: absolute;
     inset: 0;
     content: "";
     background-image:
-        radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
-        radial-gradient(1px 1px at 70% 20%, white 99%, transparent),
-        radial-gradient(2px 2px at 45% 80%, #8deaff 99%, transparent),
-        radial-gradient(1px 1px at 85% 65%, white 99%, transparent),
-        radial-gradient(2px 2px at 10% 85%, #9bdfff 99%, transparent),
-        radial-gradient(1px 1px at 60% 50%, white 99%, transparent);
-    background-size: 300px 300px;
-    animation: starMove 55s linear infinite;
+        radial-gradient(1px 1px at 20% 25%, #a9c9ed 99%, transparent),
+        radial-gradient(1px 1px at 75% 35%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 45% 75%, #8db9e8 99%, transparent),
+        radial-gradient(1px 1px at 88% 82%, #ffffff 99%, transparent);
+    background-size: 420px 420px;
+    opacity: 0.22;
+    animation: starMove 100s linear infinite;
 }
 
-.stars::before {
-    opacity: .5;
-    transform: scale(1.4);
-    animation-duration: 80s;
-}
-
+.stars::before,
 .stars::after {
-    opacity: .3;
-    transform: scale(1.8);
-    animation-duration: 110s;
+    opacity: 0.12;
+    transform: scale(1.5);
+    animation-duration: 150s;
 }
 
 @keyframes starMove {
     from { transform: translateY(0); }
-    to { transform: translateY(-300px); }
+    to { transform: translateY(-420px); }
 }
 
-.moon {
-    position: absolute;
-    width: 125px;
-    height: 125px;
-    top: 15%;
-    right: 13%;
-    border-radius: 50%;
-    background: #d9f3ff;
-    box-shadow: 0 0 35px #8bdcff, 0 0 100px #318ad4;
-    opacity: .8;
-}
+@keyframes softGlow {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+    }
 
-.cloud {
-    position: absolute;
-    width: 240px;
-    height: 65px;
-    border-radius: 60px;
-    background: linear-gradient(90deg, #163a67aa, #5689b055);
-    filter: blur(5px);
-    opacity: .42;
-    animation: cloudFloat 22s ease-in-out infinite alternate;
-}
-
-.cloud::before, .cloud::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    background: inherit;
-}
-
-.cloud::before {
-    width: 100px;
-    height: 100px;
-    left: 35px;
-    top: -45px;
-}
-
-.cloud::after {
-    width: 130px;
-    height: 120px;
-    right: 30px;
-    top: -55px;
-}
-
-.cloud-one { top: 30%; left: -60px; }
-.cloud-two { top: 65%; right: -80px; animation-delay: -8s; transform: scale(1.3); }
-.cloud-three { top: 82%; left: 30%; animation-delay: -13s; transform: scale(.8); }
-
-@keyframes cloudFloat {
-    from { translate: -25px 0; }
-    to { translate: 55px 20px; }
+    50% {
+        transform: translate(-20px, 15px) scale(1.08);
+        opacity: 0.8;
+    }
 }
 
 .navbar {
     width: min(1180px, 92%);
+        position: relative;
+    z-index: 10;
+    background: rgba(15, 35, 62, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(150, 190, 225, 0.18);
+    border-radius: 18px;
     margin: auto;
-    padding: 24px 0;
+    padding: 18px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -141,7 +143,11 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: -1.5px;
 }
 
-.logo span, .section-heading h2 span, .hero h1 span { color: var(--cyan); }
+.logo span,
+.section-heading h2 span,
+.hero h1 span {
+    color: #9bcdf2;
+}
 
 .navbar nav { display: flex; gap: 30px; color: #c0d0e6; }
 .navbar nav a:hover, footer a:hover { color: var(--cyan); }
@@ -160,12 +166,15 @@ a { color: inherit; text-decoration: none; }
     gap: 8px;
 }
 
-.btn:hover { transform: translateY(-3px); }
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
 
 .btn-primary {
     color: #041329;
-    background: linear-gradient(120deg, #71e4ff, #70aaff);
-    box-shadow: 0 8px 25px #46bfff30;
+    background: linear-gradient(120deg, #9bcdf5, #5b9bd8);
+    box-shadow: 0 6px 22px rgba(65, 135, 205, 0.18);
 }
 
 .btn-outline {
@@ -228,8 +237,8 @@ a { color: inherit; text-decoration: none; }
     padding: 10px 17px;
     border: 1px solid rgba(130, 170, 255, .3);
     border-radius: 30px;
-    background: rgba(75, 110, 190, .13);
-    color: #b8c9ff;
+    background: rgba(90, 145, 195, 0.10);
+    color: #b9d8f2;
     letter-spacing: 1.5px;
 }
 
@@ -244,7 +253,12 @@ a { color: inherit; text-decoration: none; }
 
 .hero-title span {
     display: block;
-    background: linear-gradient(90deg, #77caff, #8b83ff, #c18aff);
+    background: linear-gradient(
+    90deg,
+    #a8d8ff,
+    #65a9e8,
+    #b5d8f5
+);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -295,10 +309,17 @@ a { color: inherit; text-decoration: none; }
 .hero-glass {
     width: 230px;
     height: 270px;
-    border: 1px solid #a5eaff66;
+    border: 1px solid rgba(145, 190, 230, 0.22);
     border-radius: 35px;
-    background: linear-gradient(145deg, #b3eaff20, #ffffff08);
-    box-shadow: 0 0 80px #4bbfff22, inset 0 0 35px #bcefff12;
+    background: linear-gradient(
+    145deg,
+    rgba(100, 155, 205, 0.10),
+    rgba(255, 255, 255, 0.025)
+);
+    box-shadow:
+    0 15px 60px rgba(0, 0, 0, 0.25),
+    0 0 45px rgba(75, 150, 220, 0.10),
+    inset 0 0 25px rgba(180, 220, 255, 0.05);
     backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
@@ -310,7 +331,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero-glass span {
     font-size: 40px;
-    color: var(--cyan);
+    color: #9bcdf2;
 }
 
 .hero-glass strong {
@@ -320,7 +341,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero-glass small {
     letter-spacing: 5px;
-    color: #a9d9ef;
+    color: #a8bfd6;
 }
 
 .hero-stats-new {
@@ -4350,4 +4371,1511 @@ nav a:hover {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+
+
+.history-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.history-cancel {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(248, 113, 113, .25);
+    background: rgba(239, 68, 68, .09);
+    color: #fca5a5;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.history-cancel:hover {
+    background: rgba(239, 68, 68, .2);
+    border-color: #f87171;
+    transform: translateY(-2px);
+}
+
+.cancel-confirm-box {
+    width: min(340px, 100%);
+    padding: 25px 22px 20px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #0c1930, #101f3b);
+    border: 1px solid rgba(96,165,250,.2);
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    animation: cancelPopupIn .25s ease;
+}
+
+.cancel-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(239,68,68,.12);
+    color: #fda4af;
+    font-size: 19px;
+}
+
+.cancel-confirm-box h3 {
+    color: #eff6ff;
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.cancel-confirm-box p {
+    color: #aebfd5;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+.cancel-confirm-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.cancel-confirm-actions button {
+    flex: 1;
+    padding: 11px 10px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.cancel-confirm-actions button:first-child {
+    background: #1c2d47;
+    color: #dbeafe;
+    border: 1px solid rgba(148,163,184,.18);
+}
+
+.cancel-confirm-actions .confirm-delete {
+    background: #be4055;
+    color: #fff;
+    border: 1px solid #be4055;
+}
+
+.cancel-confirm-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+@keyframes cancelPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* QRIS COUNTDOWN - XDSTORE */
+
+/* QRIS COUNTDOWN PREMIUM */
+.qris-countdown {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 16px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #142d50, #0b1930);
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.qris-timer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.qris-timer-header span {
+    color: #93bce9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.qris-timer-header strong {
+    color: #60a5fa;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.qris-progress-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(148, 163, 184, 0.18);
+}
+
+.qris-progress-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+    transition: width 1s linear;
+}
+
+.qris-countdown p {
+    margin: 11px 0 0;
+    color: #a9bdd8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .qris-countdown {
+        padding: 15px 12px;
+    }
+
+    .qris-countdown h2 {
+        font-size: 32px;
+    }
+}
+
+/* XDSTORE TOAST NOTIFICATION */
+#xdToast {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    width: calc(100% - 40px);
+    max-width: 380px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: linear-gradient(135deg, #142d50, #09172b);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    color: white;
+    z-index: 99999;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+#xdToast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.xd-toast-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.xd-toast-content {
+    flex: 1;
+}
+
+.xd-toast-content strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.xd-toast-content p {
+    margin: 0;
+    color: #a9bdd8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#xdToast button {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 23px;
+    cursor: pointer;
+    padding: 0 3px;
+}
+
+
+/* =================================
+   XDSTORE - MIDNIGHT METEOR SKY
+================================= */
+
+body {
+    background: #0a192d;
+}
+
+.sky {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(48, 100, 155, 0.28),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(35, 75, 120, 0.20),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #10243d,
+            #0b1b30 50%,
+            #142b46
+        );
+}
+
+/* Cahaya kabut */
+.sky::before,
+.sky::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    animation: meteorGlow 18s ease-in-out infinite alternate;
+}
+
+.sky::before {
+    width: 450px;
+    height: 450px;
+    top: -180px;
+    right: -100px;
+    background: rgba(75, 145, 210, 0.15);
+}
+
+.sky::after {
+    width: 400px;
+    height: 400px;
+    bottom: -180px;
+    left: -100px;
+    background: rgba(65, 115, 175, 0.12);
+    animation-delay: -8s;
+}
+
+@keyframes meteorGlow {
+    from {
+        transform: translate(0, 0);
+        opacity: 0.5;
+    }
+    to {
+        transform: translate(-35px, 25px);
+        opacity: 0.9;
+    }
+}
+
+/* Bintang kecil */
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 15% 25%, #dcecff 99%, transparent),
+        radial-gradient(1px 1px at 70% 15%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 45% 65%, #b9d9fa 99%, transparent),
+        radial-gradient(1px 1px at 85% 75%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 30% 90%, #b9d9fa 99%, transparent);
+    background-size: 350px 350px;
+    opacity: 0.4;
+}
+
+/* Meteor pertama */
+.stars::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: -200px;
+    width: 170px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(150, 205, 255, 0.5),
+        #ffffff,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(120, 190, 255, 0.7);
+    transform: rotate(-35deg);
+    animation: meteorOne 9s linear infinite;
+}
+
+/* Meteor kedua */
+.stars::after {
+    content: "";
+    position: absolute;
+    top: 38%;
+    left: -200px;
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(140, 195, 245, 0.5),
+        #ffffff,
+        transparent
+    );
+    box-shadow: 0 0 10px rgba(120, 180, 255, 0.6);
+    transform: rotate(-35deg);
+    animation: meteorTwo 13s linear infinite;
+    animation-delay: 4s;
+}
+
+@keyframes meteorOne {
+    0%, 5% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    22% {
+        transform: translate(110vw, 75vh) rotate(-35deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(110vw, 75vh) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes meteorTwo {
+    0%, 5% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+    9% {
+        opacity: 0.9;
+    }
+    24% {
+        transform: translate(110vw, 75vh) rotate(-35deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(110vw, 75vh) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+/* Hilangkan bulan dan awan lama */
+.moon,
+.cloud {
+    display: none;
+}
+
+
+/* =====================================
+   XDSTORE - CINEMATIC GALAXY UPGRADE
+===================================== */
+
+/* Background lebih bercahaya */
+.sky {
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(54, 112, 175, 0.30),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 10% 75%,
+            rgba(38, 91, 145, 0.25),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(75, 130, 185, 0.22),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #142b47,
+            #10233c 45%,
+            #193552
+        );
+}
+
+/* Nebula / kabut bercahaya */
+.sky::before {
+    width: 650px;
+    height: 650px;
+    top: 5%;
+    right: -180px;
+    background: rgba(75, 145, 210, 0.20);
+    filter: blur(120px);
+    animation: galaxyGlow 22s ease-in-out infinite alternate;
+}
+
+.sky::after {
+    width: 550px;
+    height: 550px;
+    bottom: -10%;
+    left: -150px;
+    background: rgba(65, 125, 190, 0.18);
+    filter: blur(120px);
+    animation: galaxyGlow 28s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes galaxyGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(35px, -25px) scale(1.12);
+    }
+    100% {
+        transform: translate(-20px, 30px) scale(1.05);
+    }
+}
+
+/* Bintang */
+.stars {
+    opacity: 0.35;
+    background-size: 400px 400px;
+    animation: starMove 120s linear infinite;
+}
+
+/* Meteor pertama */
+.stars::before {
+    inset: auto;
+    top: 8%;
+    left: -220px;
+    width: 190px;
+    height: 2px;
+    opacity: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(135, 195, 255, 0.25),
+        rgba(205, 230, 255, 0.95),
+        #ffffff
+    );
+    box-shadow:
+        0 0 8px rgba(145, 205, 255, 0.8),
+        0 0 20px rgba(100, 170, 255, 0.45);
+    transform: rotate(-28deg);
+    animation: cinematicMeteor 16s ease-in-out infinite;
+}
+
+/* Meteor kedua */
+.stars::after {
+    inset: auto;
+    top: 30%;
+    left: -220px;
+    width: 135px;
+    height: 2px;
+    opacity: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(140, 195, 255, 0.3),
+        #ffffff
+    );
+    box-shadow: 0 0 15px rgba(115, 180, 255, 0.65);
+    transform: rotate(-28deg);
+    animation: cinematicMeteor 21s ease-in-out infinite;
+    animation-delay: 8s;
+}
+
+/* Gerakan meteor halus */
+@keyframes cinematicMeteor {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-28deg);
+    }
+    5% {
+        opacity: 1;
+    }
+    22% {
+        opacity: 0.9;
+    }
+    32% {
+        opacity: 0;
+        transform: translate3d(115vw, 60vh, 0) rotate(-28deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(115vw, 60vh, 0) rotate(-28deg);
+    }
+}
+
+
+/* ==========================================
+   XDSTORE - MIDNIGHT RAIN ATMOSPHERE
+========================================== */
+
+/* BACKGROUND UTAMA */
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(80, 145, 205, 0.24),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(48, 105, 160, 0.20),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #172f4b 0%,
+            #102641 45%,
+            #1b3855 100%
+        );
+}
+
+/* CAHAYA KABUT */
+.sky::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: -180px;
+    right: -160px;
+    border-radius: 50%;
+    background: rgba(105, 170, 225, 0.16);
+    filter: blur(110px);
+    animation: rainGlow 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    bottom: -200px;
+    left: -120px;
+    border-radius: 50%;
+    background: rgba(65, 125, 185, 0.17);
+    filter: blur(120px);
+    animation: rainGlow 24s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
+}
+
+@keyframes rainGlow {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+    }
+    to {
+        transform: translate(35px, 25px) scale(1.15);
+        opacity: 0.9;
+    }
+}
+
+/* LAPISAN HUJAN */
+.stars {
+    position: absolute;
+    inset: -100px;
+    opacity: 0.38;
+    background-image:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0px,
+            transparent 28px,
+            rgba(190, 220, 255, 0.20) 29px,
+            transparent 30px,
+            transparent 55px
+        );
+    animation: rainFall 1.8s linear infinite;
+    pointer-events: none;
+}
+
+/* HUJAN LAPISAN KEDUA */
+.stars::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0px,
+            transparent 48px,
+            rgba(175, 215, 255, 0.13) 49px,
+            transparent 50px,
+            transparent 85px
+        );
+    animation: rainFall 2.8s linear infinite;
+    opacity: 0.7;
+}
+
+/* KILAU TITIK AIR */
+.stars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, #d9efff 99%, transparent),
+        radial-gradient(1px 1px at 70% 60%, #d9efff 99%, transparent),
+        radial-gradient(1px 1px at 45% 85%, #d9efff 99%, transparent);
+    background-size: 250px 250px;
+    opacity: 0.35;
+}
+
+@keyframes rainFall {
+    from {
+        transform: translate3d(0, -80px, 0);
+    }
+    to {
+        transform: translate3d(-45px, 80px, 0);
+    }
+}
+
+/* KILAT BIRU LEMBUT */
+.sky-lightning {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: rgba(135, 190, 245, 0.12);
+    opacity: 0;
+    animation: softLightning 14s ease-in-out infinite;
+}
+
+@keyframes softLightning {
+    0%, 72%, 74%, 100% {
+        opacity: 0;
+    }
+
+    73% {
+        opacity: 0.55;
+    }
+
+    73.3% {
+        opacity: 0.08;
+    }
+
+    73.7% {
+        opacity: 0.35;
+    }
+
+    74.2% {
+        opacity: 0;
+    }
+}
+
+/* KABUT TIPIS */
+.rain-mist {
+    position: absolute;
+    width: 100%;
+    height: 35%;
+    bottom: 0;
+    background: linear-gradient(
+        to top,
+        rgba(105, 155, 200, 0.09),
+        transparent
+    );
+    filter: blur(35px);
+    animation: mistMove 16s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes mistMove {
+    from {
+        transform: translateX(-25px);
+        opacity: 0.4;
+    }
+    to {
+        transform: translateX(25px);
+        opacity: 0.8;
+    }
+}
+
+/* HILANGKAN DEKORASI LAMA */
+.moon,
+.cloud {
+    display: none;
+}
+
+/* HORMATI PENGATURAN REDUKSI ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    .stars,
+    .stars::before,
+    .sky::before,
+    .sky::after,
+    .sky-lightning,
+    .rain-mist {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================
+   XDSTORE - RAIN SYSTEM FIX
+   Replace old meteor and rain effects
+========================================= */
+
+/* BACKGROUND NAVY BLUE */
+body {
+    background: #10243d !important;
+}
+
+.sky {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 15%,
+            rgba(100, 165, 220, 0.25), transparent 55%),
+        radial-gradient(ellipse at 15% 85%,
+            rgba(50, 110, 170, 0.20), transparent 50%),
+        linear-gradient(145deg,
+            #172f49, #0c2038 55%, #193653) !important;
+    animation: none !important;
+}
+
+/* MATIKAN EFEK METEOR LAMA */
+.meteor,
+.meteors,
+.shooting-star,
+.shooting-stars,
+.meteor-trail {
+    display: none !important;
+    animation: none !important;
+}
+
+/* MATIKAN ANIMASI BINTANG LAMA */
+.stars {
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    background: none !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+/* CAHAYA KABUT */
+.sky::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -250px;
+    right: -150px;
+    border-radius: 50%;
+    background: rgba(100, 170, 230, 0.18);
+    filter: blur(110px);
+    animation: rainGlow 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: -250px;
+    left: -150px;
+    border-radius: 50%;
+    background: rgba(65, 125, 190, 0.16);
+    filter: blur(110px);
+    animation: rainGlow 22s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
+}
+
+@keyframes rainGlow {
+    from { transform: translate(0, 0); }
+    to { transform: translate(35px, 25px); }
+}
+
+/* LAPISAN HUJAN PERTAMA */
+.stars::before {
+    content: "";
+    position: absolute;
+    inset: -100% -50%;
+    background-image: repeating-linear-gradient(
+        100deg,
+        transparent 0px,
+        transparent 18px,
+        rgba(195, 225, 255, 0.30) 19px,
+        rgba(195, 225, 255, 0.30) 20px,
+        transparent 21px,
+        transparent 42px
+    );
+    background-size: 90px 140px;
+    opacity: 0.45;
+    animation: realisticRain 0.65s linear infinite;
+    transform: rotate(0deg);
+}
+
+/* LAPISAN HUJAN KEDUA */
+.stars::after {
+    content: "";
+    position: absolute;
+    inset: -100% -50%;
+    background-image: repeating-linear-gradient(
+        100deg,
+        transparent 0px,
+        transparent 35px,
+        rgba(170, 210, 245, 0.22) 36px,
+        rgba(170, 210, 245, 0.22) 37px,
+        transparent 38px,
+        transparent 65px
+    );
+    background-size: 130px 180px;
+    opacity: 0.35;
+    animation: realisticRain 1s linear infinite;
+}
+
+@keyframes realisticRain {
+    from {
+        background-position: 0 -180px;
+        transform: translate(0, 0);
+    }
+    to {
+        background-position: -50px 180px;
+        transform: translate(-25px, 0);
+    }
+}
+
+/* PETIR BIRU YANG LEMBUT */
+.sky-lightning {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: rgba(160, 205, 255, 0.18);
+    opacity: 0;
+    animation: gentleLightning 16s infinite;
+}
+
+@keyframes gentleLightning {
+    0%, 70%, 72%, 100% { opacity: 0; }
+    71% { opacity: 0.45; }
+    71.2% { opacity: 0.05; }
+    71.5% { opacity: 0.28; }
+    72% { opacity: 0; }
+}
+
+/* KABUT BAWAH */
+.rain-mist {
+    position: absolute;
+    left: -10%;
+    bottom: -5%;
+    width: 120%;
+    height: 35%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(120, 170, 215, 0.12),
+        transparent
+    );
+    filter: blur(35px);
+    animation: mistDrift 15s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+    from { transform: translateX(-20px); }
+    to { transform: translateX(20px); }
+}
+
+/* HILANGKAN BULAN DAN AWAN LAMA */
+.moon,
+.cloud {
+    display: none !important;
+}
+
+/* NONAKTIFKAN GERAKAN JIKA DIMINTA BROWSER */
+@media (prefers-reduced-motion: reduce) {
+    .stars::before,
+    .stars::after,
+    .sky::before,
+    .sky::after,
+    .sky-lightning,
+    .rain-mist {
+        animation: none !important;
+    }
+}
+
+/* ===== XDSTORE REAL RAIN FIX ===== */
+
+.sky {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    overflow: hidden !important;
+    background:
+        radial-gradient(ellipse at 50% 20%, #294c70 0%, transparent 55%),
+        linear-gradient(145deg, #142b45, #0b1c32 60%, #1b3855) !important;
+}
+
+/* HILANGKAN EFEK LAMA */
+.sky .stars,
+.sky .moon,
+.sky .cloud,
+.meteor,
+.meteors,
+.shooting-star,
+.shooting-stars {
+    display: none !important;
+}
+
+/* LAPISAN HUJAN */
+.rain-layer {
+    position: absolute;
+    inset: -100% -50%;
+    pointer-events: none;
+    background-repeat: repeat;
+    transform: rotate(12deg);
+}
+
+.rain-back {
+    background-image:
+        repeating-linear-gradient(
+            transparent 0px,
+            transparent 35px,
+            rgba(190, 220, 255, 0.35) 36px,
+            transparent 38px
+        );
+    background-size: 55px 75px;
+    animation: rainBack 0.8s linear infinite;
+    opacity: 0.35;
+}
+
+.rain-front {
+    background-image:
+        repeating-linear-gradient(
+            transparent 0px,
+            transparent 22px,
+            rgba(220, 240, 255, 0.55) 23px,
+            transparent 25px
+        );
+    background-size: 95px 55px;
+    animation: rainFront 0.48s linear infinite;
+    opacity: 0.45;
+}
+
+@keyframes rainBack {
+    from { background-position: 0 0; }
+    to { background-position: -35px 150px; }
+}
+
+@keyframes rainFront {
+    from { background-position: 0 0; }
+    to { background-position: -55px 160px; }
+}
+
+/* KILAT BIRU */
+.sky-lightning {
+    position: absolute;
+    inset: 0;
+    background: rgba(180, 215, 255, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    animation: rainLightning 12s infinite;
+}
+
+@keyframes rainLightning {
+    0%, 65%, 67%, 100% { opacity: 0; }
+    66% { opacity: 0.5; }
+    66.2% { opacity: 0.08; }
+    66.5% { opacity: 0.3; }
+}
+
+/* KABUT */
+.rain-mist {
+    position: absolute;
+    left: -10%;
+    bottom: -10%;
+    width: 120%;
+    height: 40%;
+    background: linear-gradient(
+        to top,
+        rgba(140, 185, 225, 0.16),
+        transparent
+    );
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+/* ==========================================
+   XDSTORE - NATURAL RAIN & BLUE ATMOSPHERE
+========================================== */
+
+.sky {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    overflow: hidden !important;
+    background:
+        radial-gradient(ellipse at 18% 25%,
+            rgba(90, 150, 205, 0.25), transparent 42%),
+        radial-gradient(ellipse at 78% 18%,
+            rgba(115, 165, 210, 0.22), transparent 38%),
+        radial-gradient(ellipse at 55% 90%,
+            rgba(55, 110, 165, 0.25), transparent 48%),
+        linear-gradient(145deg,
+            #1b3855 0%,
+            #102741 48%,
+            #1a3550 100%) !important;
+}
+
+/* MATIKAN EFEK LAMA */
+.sky .stars,
+.sky .moon,
+.sky .cloud,
+.meteor,
+.meteors,
+.shooting-star,
+.shooting-stars {
+    display: none !important;
+}
+
+/* CAHAYA AWAN */
+.sky::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 350px;
+    top: -100px;
+    left: 10%;
+    border-radius: 50%;
+    background: rgba(115, 165, 210, 0.13);
+    filter: blur(100px);
+    animation: cloudGlow 16s ease-in-out infinite alternate;
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 350px;
+    right: -150px;
+    bottom: 5%;
+    border-radius: 50%;
+    background: rgba(80, 140, 195, 0.15);
+    filter: blur(100px);
+    animation: cloudGlow 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cloudGlow {
+    from { transform: translateX(-35px); }
+    to { transform: translateX(45px); }
+}
+
+/* HUJAN BELAKANG: TIPIS DAN JARANG */
+.rain-layer {
+    position: absolute;
+    inset: -100% -50%;
+    pointer-events: none;
+    background-repeat: repeat;
+    transform: rotate(12deg);
+}
+
+.rain-back {
+    background-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 88%,
+        rgba(190, 220, 250, 0.32) 100%
+    );
+    background-size: 85px 180px;
+    animation: naturalRainBack 1.3s linear infinite;
+    opacity: 0.30;
+}
+
+/* HUJAN DEPAN: TETESAN LEBIH JELAS */
+.rain-front {
+    background-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 84%,
+        rgba(220, 238, 255, 0.58) 100%
+    );
+    background-size: 125px 145px;
+    animation: naturalRainFront 0.85s linear infinite;
+    opacity: 0.38;
+}
+
+@keyframes naturalRainBack {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: -35px 180px;
+    }
+}
+
+@keyframes naturalRainFront {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: -55px 145px;
+    }
+}
+
+/* KILATAN JAUH YANG LEMBUT */
+.sky-lightning {
+    position: absolute;
+    inset: 0;
+    background: rgba(190, 220, 255, 0.20);
+    opacity: 0;
+    pointer-events: none;
+    animation: naturalLightning 17s infinite;
+}
+
+@keyframes naturalLightning {
+    0%, 73%, 75%, 100% { opacity: 0; }
+    74% { opacity: 0.45; }
+    74.2% { opacity: 0.06; }
+    74.5% { opacity: 0.25; }
+    75% { opacity: 0; }
+}
+
+/* KABUT DI BAGIAN BAWAH */
+.rain-mist {
+    position: absolute;
+    left: -10%;
+    bottom: -10%;
+    width: 120%;
+    height: 45%;
+    background: linear-gradient(
+        to top,
+        rgba(150, 190, 225, 0.15),
+        transparent
+    );
+    filter: blur(45px);
+    pointer-events: none;
+}
+
+/* NONAKTIFKAN ANIMASI UNTUK PENGATURAN REDUKSI GERAK */
+@media (prefers-reduced-motion: reduce) {
+    .rain-layer,
+    .sky::before,
+    .sky::after,
+    .sky-lightning {
+        animation: none !important;
+    }
+}
+
+/* XDSTORE - INDIVIDUAL RAIN DROPS */
+
+
+.sky {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    overflow: hidden !important;
+
+    background:
+        /* Awan terang di bagian atas */
+        radial-gradient(
+            ellipse at 15% 12%,
+            rgba(166, 190, 210, 0.30) 0%,
+            transparent 38%
+        ),
+
+        radial-gradient(
+            ellipse at 75% 8%,
+            rgba(125, 160, 190, 0.32) 0%,
+            transparent 42%
+        ),
+
+        /* Awan tebal di tengah */
+        radial-gradient(
+            ellipse at 45% 38%,
+            rgba(75, 105, 135, 0.55) 0%,
+            transparent 52%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 48%,
+            rgba(100, 130, 155, 0.35) 0%,
+            transparent 45%
+        ),
+
+        /* Awan gelap di bawah */
+        radial-gradient(
+            ellipse at 30% 85%,
+            rgba(35, 58, 82, 0.65) 0%,
+            transparent 48%
+        ),
+
+        linear-gradient(
+            180deg,
+            #506a82 0%,
+            #344f68 40%,
+            #1b344d 100%
+        ) !important;
+}
+
+
+.sky .stars,
+.sky .moon,
+.sky .cloud {
+    display: none !important;
+}
+
+.rain-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.rain-drop {
+    position: absolute;
+    top: -100px;
+    width: 1px;
+    height: var(--length, 22px);
+    border-radius: 50%;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(205, 230, 255, .65)
+    );
+    opacity: var(--opacity, .4);
+    animation: dropFall var(--speed, 1s) linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes dropFall {
+    from {
+        transform: translate3d(0, -10vh, 0);
+    }
+    to {
+        transform: translate3d(-90px, 115vh, 0);
+    }
+}
+
+.sky-lightning {
+    position: absolute;
+    inset: 0;
+    background: rgba(175, 215, 255, .18);
+    opacity: 0;
+    pointer-events: none;
+    animation: gentleFlash 16s infinite;
+}
+
+@keyframes gentleFlash {
+    0%, 70%, 72%, 100% { opacity: 0; }
+    71% { opacity: .45; }
+    71.3% { opacity: .05; }
+    71.6% { opacity: .25; }
+}
+
+.rain-mist {
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 120%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(140,185,225,.15), transparent);
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+/* XDSTORE - CLOUDS AND HILLS FIX */
+
+.sky {
+    isolation: isolate !important;
+}
+
+/* Awan bergerak */
+.sky .moving-clouds {
+    position: absolute;
+    top: 5%;
+    left: -100%;
+    width: 300%;
+    height: 65%;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 10% 45%, rgba(190,210,225,.45), transparent 18%),
+        radial-gradient(ellipse at 25% 35%, rgba(160,185,205,.4), transparent 20%),
+        radial-gradient(ellipse at 45% 50%, rgba(190,210,225,.35), transparent 19%),
+        radial-gradient(ellipse at 65% 30%, rgba(160,185,205,.4), transparent 20%),
+        radial-gradient(ellipse at 85% 45%, rgba(190,210,225,.35), transparent 18%);
+
+    filter: blur(25px);
+    animation: cloudDrift 65s linear infinite alternate;
+}
+
+@keyframes cloudDrift {
+    from { transform: translateX(-8%); }
+    to { transform: translateX(8%); }
+}
+
+/* Bukit bagian bawah */
+.sky .low-hills {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 28%;
+    z-index: 2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse 65% 100% at 15% 110%, #142b40 98%, transparent 100%),
+        radial-gradient(ellipse 75% 110% at 75% 110%, #10263a 98%, transparent 100%),
+        radial-gradient(ellipse 55% 90% at 110% 110%, #0b2033 98%, transparent 100%);
+}
+
+.rain-container {
+    z-index: 3 !important;
+}
+/* XDSTORE - FLYING AIRPLANE */
+
+.airplane {
+    position: absolute;
+    top: 22%;
+    left: -100px;
+    z-index: 2;
+    color: #e5edf5;
+    font-size: 30px;
+    opacity: .8;
+    pointer-events: none;
+    text-shadow: 0 0 12px rgba(220, 235, 255, .6);
+
+    animation: airplaneFly 28s linear infinite;
+}
+
+@keyframes airplaneFly {
+    0% {
+        transform: translateX(-100px) translateY(0) rotate(-5deg);
+    }
+    45% {
+        transform: translateX(55vw) translateY(-12px) rotate(-2deg);
+    }
+    100% {
+        transform: translateX(115vw) translateY(5px) rotate(2deg);
+    }
+}
+
+.plane-light {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 9px #fff;
+    animation: planeBlink 1s infinite alternate;
+}
+
+@keyframes planeBlink {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+/* XDSTORE - DISTANT TALL SWAYING GRASS */
+
+.hill-grass {
+    position: absolute;
+    bottom: 13%;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+}
+
+.hill-grass span {
+    position: absolute;
+    bottom: 0;
+    width: 5px;
+    height: var(--grass-height, 65px);
+
+    background: linear-gradient(
+        to top,
+        rgba(25, 57, 49, .1),
+        rgba(91, 139, 103, .85)
+    );
+
+    border-radius: 100% 0 0 0;
+    transform-origin: bottom center;
+
+    animation: distantGrassSway var(--grass-speed, 2.5s)
+        ease-in-out infinite alternate;
+    animation-delay: var(--grass-delay, 0s);
+}
+
+@keyframes distantGrassSway {
+    0% {
+        transform: rotate(-20deg) scaleY(.92);
+    }
+
+    50% {
+        transform: rotate(5deg) scaleY(1);
+    }
+
+    100% {
+        transform: rotate(23deg) scaleY(.95);
+    }
+}
+/* XDSTORE - GLASS COMMUNITY SECTION */
+
+.community,
+.community-section,
+#community {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 24px !important;
+    backdrop-filter: blur(18px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Teks komunitas */
+.community h2,
+.community-section h2,
+#community h2 {
+    color: #f1f6ff !important;
+    letter-spacing: -0.5px;
+}
+
+.community p,
+.community-section p,
+#community p {
+    color: rgba(225, 237, 250, 0.72) !important;
+}
+
+/* Label kecil */
+.community .eyebrow,
+.community-section .eyebrow,
+#community .eyebrow {
+    color: #9ecbff !important;
+    letter-spacing: 2px;
 }
