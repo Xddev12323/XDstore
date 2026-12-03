@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XDstore — Your Digital Store</title>
+    <link rel="stylesheet" href="./style.css?v=2000">
+</head>
+<body>
+    <div class="sky">
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+    </div>
+
+    <header class="navbar">
+        <a class="logo" href="#">XD<span>store</span></a>
+       <nav>
+    <a href="#products">Product</a>
+    <a href="#faq">FaQ</a>
+    <a href="#tutorial">Tutorial</a>
+    <a href="#contact">Contact</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#reviews">Reviews</a>
+</nav>
+        <div class="nav-actions">
+    <button class="btn btn-outline"
+        onclick="openLogin()"
+        id="accountButton">
+        Login
+    </button>
+
+    <button class="btn btn-outline order-check-btn"
+        onclick="openOrderCheck()">
+        <i class="fa-solid fa-box"></i>
+        Cek Order
+    </button>
+</div>
+</header>
+
+    <main>
+        <section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="eyebrow hero-welcome">
+            Welcome To Dikaxd Store
+        </span>
+
+        <h1 class="hero-title">
+    Store Modpack
+    <span>&amp; Texture Pack</span>
+</h1>
+
+<div class="hero-tags">
+    <span>✦ Murah</span>
+    <span>✓ Terpercaya</span>
+    <span>⚡ Auto Order</span>
+</div>
+
+        <p>
+            Pengiriman cepat tanpa jeda, kualitas produk terbaru,
+            Customer Service 24/7. Marketplace Minecraft terbaik untukmu.
+        </p>
+
+        <div class="hero-discord">
+            <a href="https://dsc.gg/porschev1"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/discord/ffffff"
+                     alt="Discord">
+                <span>Join Discord</span>
+                <span>↗</span>
+            </a>
+        </div>
+    </div>
+
+   <div class="hero-art">
+    <div class="hero-slider">
+
+        <!-- SLIDE 1: GRASS BLOCK 3D -->
+        <div class="hero-slide hero-slide-grass">
+            <img
+                src="https://blockrender.dev/render/block/grass_block.png?size=1024"
+                alt="Minecraft Grass Block 3D"
+            >
+        </div>
+
+      <!-- SLIDE 2: 3D PACKAGE BOX -->
+<div class="hero-slide hero-slide-pack">
+
+    <svg class="hero-box-art"
+        viewBox="0 0 320 260"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="3D Package Box">
+
+        <defs>
+            <linearGradient id="boxFront" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#dca96b"/>
+                <stop offset="100%" stop-color="#93602e"/>
+            </linearGradient>
+
+            <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#b77b40"/>
+                <stop offset="100%" stop-color="#704321"/>
+            </linearGradient>
+
+            <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3cd91"/>
+                <stop offset="100%" stop-color="#c18b50"/>
+            </linearGradient>
+        </defs>
+
+        <!-- TOP -->
+        <path d="M160 25 L270 85 L160 145 L50 85 Z"
+            fill="url(#boxTop)"
+            stroke="#f3d6ad"
+            stroke-width="2"/>
+
+        <!-- LEFT SIDE -->
+        <path d="M50 85 L160 145 L160 245 L50 185 Z"
+            fill="url(#boxFront)"
+            stroke="#b9824c"
+            stroke-width="2"/>
+
+        <!-- RIGHT SIDE -->
+        <path d="M160 145 L270 85 L270 185 L160 245 Z"
+            fill="url(#boxSide)"
+            stroke="#805329"
+            stroke-width="2"/>
+
+        <!-- TOP TAPE -->
+        <path d="M145 33 L178 51 L178 135 L160 145 L145 137 Z"
+            fill="#f5dfa9"
+            opacity="0.95"/>
+
+        <path d="M145 137 L160 145 L160 245 L145 237 Z"
+            fill="#e2bd80"/>
+
+        <path d="M160 145 L178 135"
+            stroke="#f8e2b5"
+            stroke-width="2"/>
+
+    
+    </svg>
+
+        </div>
+        <!-- END SLIDE 2 -->
+
+    </div>
+    <!-- END HERO SLIDER -->
+
+</div>
+<!-- END HERO ART -->
+
+
+<!-- STORE STATISTICS -->
+<div class="store-stats hero-stats-new">
+    <div>
+        <strong id="totalSold">0</strong>
+        <small>Total Produk Terjual</small>
+    </div>
+
+    <div>
+        <strong id="averageRating">0/5</strong>
+        <small>Average Rating</small>
+    </div>
+
+    <div>
+        <strong id="totalBuyer">0</strong>
+        <small>Total Buyer</small>
+    </div>
+</div>
+
+</section>
+<!-- END HERO SECTION -->
+
+
+<!-- XDSTORE STORE BENEFITS -->
+<div class="store-benefits">
+
+    <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Pengiriman Instan</h3>
+        <p>Produk digitalmu akan segera muncul setelah pembayaran dikonfirmasi.</p>
+    </div>
+
+    <div class="benefit-card">
+        <div class="benefit-icon">🛡️</div>
+        <h3>Pembayaran Aman</h3>
+        <p>Transaksi diproses melalui sistem pembayaran yang tersedia dengan perlindungan data pelanggan.</p>
+    </div>
+
+    <div class="benefit-card">
+        <div class="benefit-icon">🎧</div>
+        <h3>Layanan Bantuan 24/7</h3>
+        <p>Tim bantuan kami siap membantu jika kamu mengalami kendala atau memiliki pertanyaan.</p>
+    </div>
+
+    <div class="benefit-card">
+        <div class="benefit-icon">🕒</div>
+        <h3>Jaminan Kualitas</h3>
+        <p>Produk kami diperiksa dan dilengkapi informasi garansi sesuai ketentuan produk.</p>
+    </div>
+
+</div>
+<!-- END STORE BENEFITS -->
+
+
+        
+
+<section class="products-section" id="products">
+
+    <div class="section-heading">
+        <div>
+            <h2 class="product-heading-title">Produk Terbaru</h2>
+            <div class="product-heading-line"></div>
+        </div>
+
+        <!-- Tetap ada untuk kebutuhan JavaScript, tetapi tidak terlihat -->
+        <input
+            id="search"
+            class="search-input"
+            type="search"
+            value=""
+            style="display: none;"
+        >
+    </div>
+
+    <div class="product-list" id="productList"></div>
+
+</section>
+
+
+        
+<!-- XDSTORE DISCORD COMMUNITY -->
+<section class="discord-community" id="about">
+
+    <div class="discord-community-content">
+
+        <span class="eyebrow">OUR COMMUNITY</span>
+
+        <h2>Komunitas &amp; Testimoni Discord</h2>
+
+        <p>
+            Bergabunglah dengan server kami untuk melihat
+            ribuan review terpercaya, berbagi pengalaman,
+            dan mendapatkan update produk terbaru.
+        </p>
+
+        <div class="discord-server-info">
+
+            <div class="discord-server-icon">
+                <img
+                    src="https://cdn.simpleicons.org/discord/ffffff"
+                    alt="Discord"
+                >
+            </div>
+
+            <div class="discord-server-name">
+                <strong id="discordServerName">
+                    porschev1
+                </strong> 
+
+                <small>Official Discord Community</small>
+            </div>
+
+        </div>
+
+        <a
+    href="https://dsc.gg/porschev1"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="discord-join-button"
+>
+    Join Discord <span>↗</span>
+</a>
+        <small id="discordStatsStatus">
+            Menghubungkan ke Discord...
+        </small>
+
+    </div>
+
+    <div class="discord-community-stats">
+
+        <div class="discord-stat-card">
+            <span>Total Members</span>
+            <strong id="discordMemberCount">—</strong>
+            <small>Anggota server</small>
+        </div>
+
+        <div class="discord-stat-card">
+            <span>Currently Online</span>
+            <strong id="discordOnlineCount">—</strong>
+            <small>Anggota online</small>
+        </div>
+
+        <div class="discord-online-indicator">
+            <span></span>
+            Discord Community
+        </div>
+
+    </div>
+
+</section>
+
+
+        <section class="admin-section" id="adminSection" hidden>
+
+    <div class="admin-topbar">
+        <div>
+            <span class="eyebrow">XDSTORE MANAGEMENT</span>
+            <h2>Admin Dashboard<span>.</span></h2>
+            <p>Selamat datang di pusat pengelolaan XDstore.</p>
+        </div>
+
+        <button class="admin-add-btn" onclick="openAddProduct()">
+            <span>＋</span> Tambah Produk
+        </button>
+    </div>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">📦</div>
+            <div>
+                <small>Total Produk</small>
+                <h3 id="adminProductCount">Produk Toko</h3>
+            </div>
+        </div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">🛒</div>
+            <div>
+                <small>Manajemen Toko</small>
+                <h3>Produk Online</h3>
+            </div>
+        </div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">⚙️</div>
+            <div>
+                <small>Status Toko</small>
+                <h3>Aktif</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="admin-product-panel">
+
+        <div class="admin-panel-heading">
+            <div>
+                <span class="eyebrow">INVENTORY</span>
+                <h3>Kelola Produk</h3>
+                <p>Tambahkan dan atur produk yang dijual di XDstore.</p>
+            </div>
+
+            <button class="admin-add-btn small"
+                    onclick="openAddProduct()">
+                ＋ Produk Baru
+            </button>
+        </div>
+
+        <div id="adminProducts" class="admin-products"></div>
+
+    </div>
+
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="content-section" id="faq">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Frequently Asked Questions<span>.</span></h2>
+            <p>Temukan jawaban dari pertanyaan yang sering diajukan.</p>
+        </div>
+    </div>
+
+    <div class="faq-list">
+
+        <details class="faq-item">
+            <summary>
+                <span>Bagaimana cara membeli produk?</span>
+                <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+                Pilih produk yang kamu inginkan, klik tombol tambah ke keranjang,
+                lalu buka keranjang dan lanjutkan ke checkout.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span>Bagaimana cara melakukan checkout?</span>
+                <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+                Buka keranjang, periksa produk pilihanmu, lalu tekan tombol
+                checkout dan lengkapi informasi yang diminta.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span>Apakah produk langsung dikirim?</span>
+                <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+                Proses pengiriman mengikuti ketentuan dan informasi pada
+                masing-masing produk.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span>Bagaimana jika mengalami masalah?</span>
+                <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+                Kamu bisa menghubungi tim bantuan XDstore melalui Discord
+                untuk mendapatkan bantuan.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span>Bagaimana cara menghubungi admin?</span>
+                <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+                Silakan bergabung ke Discord XDstore dan hubungi admin
+                melalui channel bantuan.
+            </div>
+        </details>
+
+    </div>
+</section>
+
+
+<!-- TUTORIAL SECTION -->
+<section class="content-section" id="tutorial">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">TUTORIAL</span>
+            <h2>How To Order<span>.</span></h2>
+            <p>Cara mudah berbelanja di XDstore.</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>01. Pilih Produk</h3>
+        <p>Cari dan pilih produk yang ingin kamu beli.</p>
+    </div>
+    <div class="info-card">
+        <h3>02. Masukkan Keranjang</h3>
+        <p>Tambahkan produk pilihanmu ke keranjang.</p>
+    </div>
+    <div class="info-card">
+        <h3>03. Checkout</h3>
+        <p>Periksa pesanan dan lanjutkan proses checkout.</p>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="content-section" id="contact">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">CONTACT US</span>
+            <h2>Need Help?<span>.</span></h2>
+            <p>Hubungi kami jika kamu membutuhkan bantuan.</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>Discord Support</h3>
+        <p>Gabung ke Discord XDstore untuk mendapatkan bantuan.</p>
+        <a href="https://dsc.gg/porschev1" target="_blank"
+           rel="noopener noreferrer">Join Discord ↗</a>
+    </div>
+</section>
+
+<!-- TESTIMONI SECTION -->
+<section class="content-section" id="testimoni">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">TESTIMONIAL</span>
+            <h2>What They Say<span>.</span></h2>
+            <p>Pengalaman pelanggan XDstore.</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>Testimoni Pelanggan</h3>
+        <p>Belum ada testimoni pelanggan.</p>
+    </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="content-section" id="reviews">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">REVIEWS</span>
+            <h2>Customer Reviews<span>.</span></h2>
+            <p>Ulasan dan penilaian pelanggan.</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>Review Produk</h3>
+        <p>Belum ada ulasan produk.</p>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <a class="logo" href="#">XD<span>store</span></a>
+        <p>© 2026 XDstore. Demo online shop.</p>
+        <a href="https://wa.me/" target="_blank" rel="noopener">Customer Service ↗</a>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    
+<!-- XDSTORE AUTHENTICATION MODAL -->
+<div class="modal" id="loginModal">
+
+    <div class="modal-box auth-modal">
+
+        <button class="modal-close"
+                type="button"
+                onclick="closeModal()">×</button>
+
+        <!-- LOGIN VIEW -->
+        <div id="loginView" class="auth-view">
+
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Login to XDstore</h2>
+            <p>Masuk ke akun kamu untuk melanjutkan belanja.</p>
+
+            <form onsubmit="login(event)">
+
+                <label>Email Address</label>
+                <input
+                    id="loginEmail"
+                    type="email"
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit"
+                        class="btn btn-primary full-button">
+                    Login
+                </button>
+
+            </form>
+
+            <button type="button"
+                    class="auth-text-button"
+                    onclick="showAuthView('forgot')">
+                Forgot Password?
+            </button>
+
+            <p class="auth-switch">
+                Belum punya akun?
+                <button type="button"
+                        onclick="showAuthView('signup')">
+                    Sign Up
+                </button>
+            </p>
+
+            <div id="loginMessage" class="auth-message"
+                 aria-live="polite"></div>
+
+        </div>
+
+
+        <!-- SIGN UP VIEW -->
+        <div id="signupView" class="auth-view" hidden>
+
+            <span class="eyebrow">JOIN XDSTORE</span>
+            <h2>Create Account</h2>
+            <p>Buat akun baru untuk mulai berbelanja.</p>
+
+            <form onsubmit="signup(event)">
+
+                <label>Nama Pengguna</label>
+                <input
+                    id="signupUsername"
+                    type="text"
+                    placeholder="Nama kamu"
+                    autocomplete="name"
+                    required
+                >
+
+                <label>Email Address</label>
+                <input
+                    id="signupEmail"
+                    type="email"
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    id="signupPassword"
+                    type="password"
+                    placeholder="Minimal 8 karakter"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <label>Konfirmasi Password</label>
+                <input
+                    id="signupConfirmPassword"
+                    type="password"
+                    placeholder="Ulangi password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit"
+                        class="btn btn-primary full-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Sudah punya akun?
+                <button type="button"
+                        onclick="showAuthView('login')">
+                    Login
+                </button>
+            </p>
+
+            <div id="signupMessage" class="auth-message"
+                 aria-live="polite"></div>
+
+        </div>
+
+
+        <!-- FORGOT PASSWORD VIEW -->
+        <div id="forgotView" class="auth-view" hidden>
+
+            <span class="eyebrow">ACCOUNT RECOVERY</span>
+            <h2>Forgot Password?</h2>
+            <p>
+                Masukkan email akun kamu.
+                Kami akan mengirimkan link untuk reset password.
+            </p>
+
+            <form onsubmit="forgotPassword(event)">
+
+                <label>Email Address</label>
+                <input
+                    id="forgotEmail"
+                    type="email"
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <button type="submit"
+                        class="btn btn-primary full-button">
+                    Send Reset Link
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Ingat password?
+                <button type="button"
+                        onclick="showAuthView('login')">
+                    Kembali Login
+                </button>
+            </p>
+
+            <div id="forgotMessage" class="auth-message"
+                 aria-live="polite"></div>
+
+        </div>
+
+
+        <!-- RESET PASSWORD VIEW -->
+        <div id="resetView" class="auth-view" hidden>
+
+            <span class="eyebrow">NEW PASSWORD</span>
+            <h2>Reset Password</h2>
+            <p>Buat password baru untuk akun XDstore kamu.</p>
+
+            <form onsubmit="updateForgottenPassword(event)">
+
+                <label>Password Baru</label>
+                <input
+                    id="newPassword"
+                    type="password"
+                    placeholder="Minimal 8 karakter"
+                    minlength="8"
+                    required
+                >
+
+                <label>Konfirmasi Password Baru</label>
+                <input
+                    id="confirmNewPassword"
+                    type="password"
+                    placeholder="Ulangi password baru"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit"
+                        class="btn btn-primary full-button">
+                    Update Password
+                </button>
+
+            </form>
+
+            <div id="resetMessage" class="auth-message"
+                 aria-live="polite"></div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal" id="detailModal">
+    <div class="modal-box detail-box">
+        <button class="modal-close" onclick="closeModal()">×</button>
+
+        <div class="detail-layout">
+            <div class="detail-image-wrap">
+                <img id="detailImage" src="" alt="Foto produk">
+            </div>
+
+            <div class="detail-content">
+                <span class="eyebrow">PRODUCT DETAIL</span>
+                <h2 id="detailName">Nama Produk</h2>
+                <h3 class="detail-price" id="detailPrice">Rp0</h3>
+
+                <div class="detail-divider"></div>
+
+                <h4>Deskripsi Produk</h4>
+                <p id="detailDescription"></p>
+
+
+<div class="version-selector" id="versionSelector">
+    <label for="modVersion">Pilih Versi Minecraft</label>
+
+    <select id="modVersion">
+        <option value="1.21.11">Minecraft 1.21.11</option>
+        <option value="26.2">Minecraft 26.2</option>
+        <option value="26.3">Minecraft 26.3</option>
+    </select>
+
+    <small id="versionInfo">
+        Pilih versi Minecraft yang kamu gunakan.
+    </small>
+</div>
+
+
+                <div class="detail-quantity">
+                    <span>Jumlah</span>
+                    <div class="qty-controls">
+                        <button onclick="changeDetailQty(-1)">−</button>
+                        <span id="detailQty">1</span>
+                        <button onclick="changeDetailQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+    <button class="btn btn-primary full-button" onclick="buyDetailNow()">
+        Beli Sekarang
+    </button>
+</div>
+
+                <p class="hint">Produk pilihan dari XDstore.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ORDER CHECK MODAL -->
+<div class="modal" id="orderCheckModal">
+    <div class="modal-box order-check-box">
+
+        <button class="modal-close"
+            onclick="closeModal()">×</button>
+
+        <span class="eyebrow">ORDER TRACKING</span>
+
+        <h2>Cek Pesanan</h2>
+
+        <p class="order-check-intro">
+            Masukkan nomor pesanan atau nomor WhatsApp
+            untuk melihat status pesanan kamu.
+        </p>
+
+        <label for="orderSearchInput">
+            Nomor Pesanan / WhatsApp
+        </label>
+
+        <input
+            type="text"
+            id="orderSearchInput"
+            placeholder="Contoh: XD123456 atau 08xxxxxxxx"
+            autocomplete="off"
+        >
+
+        <button class="btn btn-primary full-button"
+            onclick="checkOrder()">
+            Cari Pesanan
+        </button>
+
+        <div id="orderSearchResult"
+            class="order-search-result">
+        </div>
+
+    </div>
+</div>
+
+    <!-- CART MODAL -->
+    <div class="modal" id="cartModal">
+        <div class="modal-box wide-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <span class="eyebrow">YOUR SHOPPING</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-bottom">
+                <strong id="total">Total: Rp0</strong>
+                <button class="btn btn-primary" onclick="openCheckout()">Checkout →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD PRODUCT MODAL -->
+    <div class="modal" id="productModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <span class="eyebrow">ADMIN PANEL</span>
+            <h2>Tambah Produk</h2>
+            <label>Nama produk</label>
+            <input id="newName" placeholder="Nama produk">
+            <label>Harga (Rupiah)</label>
+            <input id="newPrice" type="number" min="1" placeholder="250000">
+            <label>URL foto produk</label>
+            <input id="newImage" type="url" placeholder="https://...">
+            <label>Deskripsi</label>
+            <textarea id="newDescription" placeholder="Deskripsi produk"></textarea>
+            <button class="btn btn-primary full-button" onclick="addProduct()">Simpan Produk</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <span class="eyebrow">FINAL STEP</span>
+            <h2>Checkout</h2>
+            <div id="checkoutSummary"></div>
+            <label>Nama penerima</label>
+            <input id="buyerName" placeholder="Nama lengkap">
+            <label>Nomor WhatsApp</label>
+            <input id="buyerPhone" type="tel" placeholder="08xxxxxxxxxx">
+            <label>Alamat pengiriman</label>
+            <label>Alamat Email</label>
+<input
+    id="buyerEmail"
+    type="email"
+    placeholder="contoh@email.com"
+    required
+>
+            <label>Metode pembayaran</label>
+<select id="paymentMethod">
+    <option value="Transfer bank (simulasi)">Transfer bank (simulasi)</option>
+    <option value="E-wallet (simulasi)">E-wallet (simulasi)</option>
+</select>
+            <button class="btn btn-primary full-button" onclick="checkout()">Buat Pesanan</button>
+            <p class="hint">Pembayaran pada website ini masih berupa simulasi.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./script.js?v=2000"></script>
+
+</body>
+</html>
