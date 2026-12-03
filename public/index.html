@@ -9,12 +9,17 @@
 </head>
 <body>
     <div class="sky">
-        <div class="stars"></div>
-        <div class="moon"></div>
-        <div class="cloud cloud-one"></div>
-        <div class="cloud cloud-two"></div>
-        <div class="cloud cloud-three"></div>
-    </div>
+    <div class="rain-container" id="rainContainer"></div>
+    <div class="moving-clouds"></div>
+    <div class="low-hills"></div>
+    <div class="hill-grass" id="hillGrass"></div>
+    <div class="airplane">
+    <span class="plane-light"></span>
+    ✈
+</div>
+    <div class="sky-lightning"></div>
+    <div class="rain-mist"></div>
+</div>
 
     <header class="navbar">
         <a class="logo" href="#">XD<span>store</span></a>
@@ -916,15 +921,27 @@
 
         <p>Silakan scan QRIS berikut untuk membayar pesanan.</p>
 
-        <img
-            src="/assets/Qris.jpeg"
-            alt="QRIS XDstore"
-            style="width:100%; max-width:280px; display:block; margin:20px auto;"
-        >
+      <img
+    src="/public/assets/Qris.JPEG"
+    alt="QRIS XDstore"
+    style="width:100%; max-width:280px; display:block; margin:20px auto;"
+>
         <h3 id="qrisTotal">Rp0</h3>
         <p>Nomor Pesanan: <strong id="qrisOrderId">-</strong></p>
         <p>Tanggal Pesanan: <strong id="qrisDate">-</strong></p>
         <p>Status: <strong>Menunggu Pembayaran</strong></p>
+       <div class="qris-countdown">
+    <div class="qris-timer-header">
+        <span>BATAS WAKTU PEMBAYARAN</span>
+        <strong id="qrisCountdown">60:00</strong>
+    </div>
+
+    <div class="qris-progress-track">
+        <div id="qrisProgressFill" class="qris-progress-fill"></div>
+    </div>
+
+    <p>Segera selesaikan pembayaran sebelum waktu habis.</p>
+</div>
         <p class="hint">
             Setelah membayar, kirim bukti pembayaran kepada admin XDstore.
             Pesanan akan diproses setelah pembayaran diverifikasi.
@@ -948,10 +965,53 @@
 </div>
 
 
+<!-- CANCEL CONFIRMATION MODAL -->
+<div class="modal" id="cancelConfirmModal">
+    <div class="cancel-confirm-box">
+        <div class="cancel-icon">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M3 6h18"/>
+        <path d="M8 6V4h8v2"/>
+        <path d="m19 6-1 14H6L5 6"/>
+        <path d="M10 11v5M14 11v5"/>
+    </svg>
+</div>
+
+        <h3>Batalkan Pesanan?</h3>
+        <p>Apakah kamu yakin ingin membatalkan pesanan ini?</p>
+
+        <div class="cancel-confirm-actions">
+            <button onclick="closeCancelConfirm()">
+                Kembali
+            </button>
+
+            <button class="confirm-delete"
+                onclick="confirmCancelOrder()">
+                Ya, Batalkan
+            </button>
+        </div>
+    </div>
+</div>
+
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./script.js?v=2000"></script>
+
+    <script src="script.js"></script>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="http://g.top4top.io/m_3989jrw311.mp3" type="audio/mpeg">
+    </audio>
 
 </body>
 </html>
