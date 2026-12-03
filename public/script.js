@@ -65,12 +65,6 @@ let products = loadJSON("xd_products", defaultProducts);
 let cart = loadJSON("xd_cart", []);
 let currentUser = null;
 
-// KONEKSI DATABASE SUPABASE XDSTORE
-const supabaseClient = window.supabase.createClient(
-    "https://jmospjadmncbvmyljolx.supabase.co",
-    "sb_publishable_5bNdfGKda-_TEHISGyRSSw_l6rt3acI"
-);
-
 function loadJSON(key, fallback) {
     try {
         const value = JSON.parse(localStorage.getItem(key));
@@ -110,7 +104,6 @@ function safeImage(url) {
     }
 }
 
-
 function renderProducts() {
     const list = document.getElementById("productList");
     const search = document.getElementById("search").value.toLowerCase();
@@ -125,72 +118,42 @@ function renderProducts() {
         return;
     }
 
-    list.innerHTML = filtered.map(product => `
-        <article class="product-card">
-            <img
-                class="clickable-product"
-                onclick="openProductDetail(${Number(product.id)})"
-                src="${safeImage(product.image)}"
-                alt="${escapeText(product.name)}"
-                onerror="this.src='https://placehold.co/600x400/102c4b/ffffff?text=XDstore'"
-            >
+    
 
-            <div class="product-info">
-                <h3 class="clickable-product"
+list.innerHTML = filtered.map(product => `
+    <article class="product-card">
+        <img
+            class="clickable-product"
+            onclick="openProductDetail(${Number(product.id)})"
+            src="${safeImage(product.image)}"
+            alt="${escapeText(product.name)}"
+            onerror="this.src='https://placehold.co/600x400/102c4b/ffffff?text=XDstore'"
+        >
+
+        <div class="product-info">
+            <h3 class="clickable-product"
+                onclick="openProductDetail(${Number(product.id)})">
+                ${escapeText(product.name)}
+            </h3>
+
+            <p>${escapeText(product.description)}</p>
+
+            <div class="product-bottom">
+                <button class="product-buy-btn"
                     onclick="openProductDetail(${Number(product.id)})">
-                    ${escapeText(product.name)}
-                </h3>
+                    Beli Sekarang <span>→</span>
+                </button>
 
-                <p>${escapeText(product.description)}</p>
-
-                <div class="product-sold">
-                    <span class="sold-dot"></span>
-                    <span>Terjual ${Number(product.sold || 0)}</span>
-                </div>
-
-                <div class="product-bottom">
-                    <button class="product-buy-btn"
-                        onclick="openProductDetail(${Number(product.id)})">
-                        Beli Sekarang <span>→</span>
-                    </button>
-
-                    <strong class="product-price">
-                        ${rupiah(product.price)}
-                    </strong>
-                </div>
+                <strong class="product-price">
+                    ${rupiah(product.price)}
+                </strong>
             </div>
-        </article>
-    `).join("");
+        </div>
+    </article>
+`).join("");
+
+
 }
-
-
-// AMBIL DATA PENJUALAN DARI SUPABASE
-async function loadProductSales() {
-    const { data, error } = await supabaseClient
-        .from("product_sales")
-        .select("product_id, sold");
-
-    if (error) {
-        console.error("Gagal mengambil data penjualan:", error);
-        return;
-    }
-
-    products.forEach(product => {
-        const sales = data.find(
-            row => row.product_id === String(product.id)
-        );
-
-        if (sales) {
-            product.sold = Number(sales.sold);
-        }
-    });
-
-    renderProducts();
-}
-
-// Jalankan saat website dibuka
-loadProductSales();
-
 
 function addCart(id) {
     const product = products.find(item => item.id === id);
@@ -307,76 +270,6 @@ function closeModal() {
         modal.style.display = "none";
     });
 }
-
-
-function openOrderHistory() {
-    const modal = document.getElementById("orderHistoryModal");
-    const list = document.getElementById("orderHistoryList");
-
-    const orders = loadJSON("xd_orders", []);
-
-    if (!orders.length) {
-        list.innerHTML = `
-            <div class="empty-cart">
-                <i class="fa-solid fa-box-open"></i>
-                <p>Belum ada riwayat pesanan.</p>
-            </div>
-        `;
-    } else {
-        list.innerHTML = orders.slice().reverse().map(order => `
-            <div class="history-card">
-                <div class="history-top">
-                    <strong>${order.id}</strong>
-                    <span class="history-status">${order.status}</span>
-                </div>
-
-                <p>${order.items.map(item =>
-                    `${item.name} × ${item.qty}`
-                ).join("<br>")}</p>
-
-                <div class="history-bottom">
-                    <strong>${rupiah(order.total)}</strong>
-                    <button class="btn btn-primary"
-                        onclick="continueOrder('${order.id}')">
-                        Lanjutkan
-                    </button>
-                </div>
-            </div>
-        `).join("");
-    }
-
-    modal.style.display = "flex";
-}
-
-
-function continueOrder(orderId) {
-    const orders = loadJSON("xd_orders", []);
-    const order = orders.find(item => item.id === orderId);
-
-    if (!order) {
-        alert("Pesanan tidak ditemukan.");
-        return;
-    }
-
-    if (order.status !== "Menunggu verifikasi pembayaran") {
-        alert("Pesanan ini tidak sedang menunggu pembayaran.");
-        return;
-    }
-
-    document.getElementById("qrisTotal").textContent =
-        rupiah(order.total);
-
-    document.getElementById("qrisOrderId").textContent =
-        order.id;
-
-    document.getElementById("qrisDate").textContent =
-        new Date(order.date).toLocaleString("id-ID");
-
-    closeModal();
-
-    document.getElementById("qrisModal").style.display = "flex";
-}
-
 
 function login() {
     const username = document.getElementById("username").value.trim();
@@ -567,49 +460,20 @@ function deleteProduct(id) {
     renderAdmin();
 }
 
-
 function openCheckout() {
-    let total = 0;
-    let summary = "";
-    let totalQty = 0;
-
-    if (directOrder) {
-        const product = products.find(
-            p => p.id === directOrder.id
-        );
-
-        if (!product) {
-            alert("Produk tidak ditemukan!");
-            return;
-        }
-
-        total = product.price * directOrder.qty;
-        totalQty = directOrder.qty;
-
-        summary = `
-            <p><strong>${product.name}</strong></p>
-            ${directOrder.version ? `
-                <p>Versi Minecraft: ${directOrder.version}</p>
-            ` : ""}
-            <p>Jumlah: ${directOrder.qty}</p>
-        `;
-    } else {
-        if (cart.length === 0) {
-            alert("Keranjang masih kosong.");
-            return;
-        }
-
-        total = cart.reduce((sum, item) => {
-            const product = products.find(p => p.id === item.id);
-            totalQty += item.qty;
-            return sum + (product ? product.price * item.qty : 0);
-        }, 0);
+    if (cart.length === 0) {
+        alert("Keranjang masih kosong.");
+        return;
     }
 
+    const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.qty : 0);
+    }, 0);
+
     document.getElementById("checkoutSummary").innerHTML = `
-        ${summary}
         <p style="color:#aabbd5;margin:15px 0">
-            Jumlah barang: ${totalQty}
+            Jumlah barang: ${cart.reduce((s, i) => s + i.qty, 0)}
         </p>
         <h3 style="color:#65d9ff;margin-bottom:15px">
             Total: ${rupiah(total)}
@@ -620,69 +484,26 @@ function openCheckout() {
     openModal("checkoutModal");
 }
 
-
-
-
 function checkout() {
-    if (!directOrder && !cart.length) {
-        alert("Belum ada produk yang dipilih.");
+    if (!cart.length) {
+        alert("Keranjang kosong.");
         return;
     }
 
     const name = document.getElementById("buyerName").value.trim();
     const phone = document.getElementById("buyerPhone").value.trim();
-    const email = document.getElementById("buyerEmail").value.trim();
+    const address = document.getElementById("buyerAddress").value.trim();
     const payment = document.getElementById("paymentMethod").value;
 
-    if (!name || !phone || !email) {
-    alert("Lengkapi nama, WhatsApp, dan email.");
-    return;
-}
-    let orderItems = [];
-
-    if (directOrder) {
-        const product = products.find(
-            p => String(p.id) === String(directOrder.id)
-        );
-
-        if (!product) {
-            alert("Produk tidak ditemukan!");
-            return;
-        }
-
-        orderItems.push({
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            qty: directOrder.qty,
-            version: directOrder.version || null,
-            fileKey: directOrder.version
-                ? `${product.name}-${directOrder.version}`
-                : null
-        });
-    } else {
-        orderItems = cart.map(item => {
-            const product = products.find(
-                p => String(p.id) === String(item.id)
-            );
-
-            return {
-                id: item.id,
-                name: product.name,
-                price: product.price,
-                qty: item.qty,
-                version: item.version || null,
-                fileKey: item.version
-                    ? `${product.name}-${item.version}`
-                    : null
-            };
-        });
+    if (!name || !phone || !address) {
+        alert("Lengkapi nama penerima, nomor WhatsApp, dan alamat.");
+        return;
     }
 
-    const total = orderItems.reduce(
-        (sum, item) => sum + item.price * item.qty,
-        0
-    );
+    const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.qty : 0);
+    }, 0);
 
     const orders = loadJSON("xd_orders", []);
 
@@ -690,44 +511,38 @@ function checkout() {
         id: "XD" + Date.now(),
         buyer: name,
         phone,
-        email,
-       
+        address,
         payment,
-        items: orderItems,
+        items: cart.map(item => {
+            const product = products.find(p => p.id === item.id);
+            return {
+                name: product.name,
+                price: product.price,
+                qty: item.qty
+            };
+        }),
         total,
         date: new Date().toISOString(),
-        status: "Menunggu verifikasi pembayaran"
+        status: "Menunggu pembayaran (simulasi)"
     };
 
     orders.push(order);
-
     localStorage.setItem("xd_orders", JSON.stringify(orders));
 
-    if (!directOrder) {
-        cart = [];
-        saveData();
-        renderCart();
-    }
-
-    directOrder = null;
-
+    cart = [];
+    saveData();
+    renderCart();
     closeModal();
 
-   
-document.getElementById("qrisTotal").textContent = rupiah(total);
-
-document.getElementById("qrisOrderId").textContent = order.id;
-
-document.getElementById("qrisDate").textContent =
-    new Date(order.date).toLocaleString("id-ID");
-
-document.getElementById("qrisModal").style.display = "flex";
-document.getElementById("qrisModal").style.visibility = "visible";
-document.getElementById("qrisModal").style.opacity = "1";
+    alert(
+        "Pesanan berhasil dibuat!\n" +
+        "Nomor pesanan: " + order.id +
+        "\nTotal: " + rupiah(total) +
+        "\nMetode: " + payment +
+        "\n\nIni hanya simulasi. Belum ada pembayaran sungguhan."
+    );
 
 }
-
-
 
 // =================================
 // XDSTORE LIVE STORE STATISTICS
@@ -801,7 +616,6 @@ console.log("XDstore berhasil dimuat!");
 
 
 
-
 function openProductDetail(id) {
     const product = products.find(
         p => String(p.id) === String(id)
@@ -819,9 +633,9 @@ function openProductDetail(id) {
         return;
     }
 
+    window.xdSelectedDetailProduct = null;
+    let detailQuantity = 1;
     window.xdSelectedDetailProduct = product;
-
-    // Reset jumlah produk
     detailQuantity = 1;
 
     const image = document.getElementById("detailImage");
@@ -835,32 +649,21 @@ function openProductDetail(id) {
         image.alt = product.name;
     }
 
-    if (name) {
-        name.textContent = product.name;
-    }
-
-    if (typeof setupModVersion === "function") {
-        setupModVersion(product.name);
-    }
-
-    if (price) {
-        price.textContent = rupiah(product.price);
-    }
+    if (name) name.textContent = product.name;
+    if (price) price.textContent = rupiah(product.price);
 
     if (description) {
         description.textContent =
             product.description || "Tidak ada deskripsi produk.";
     }
 
-    if (qty) {
-        qty.textContent = "1";
-    }
+    if (qty) qty.textContent = "1";
 
+    // Buka modal terlebih dahulu
     modal.style.display = "flex";
     modal.style.visibility = "visible";
     modal.style.opacity = "1";
 }
-
 
 
 
@@ -910,39 +713,28 @@ function addDetailToCart() {
     );
 }
 
-
 function buyDetailNow() {
-    const product = window.xdSelectedDetailProduct;
+    if (!window.xdSelectedDetailProduct) return;
 
-    if (!product) {
-        alert("Produk belum dipilih!");
-        return;
+    const item = cart.find(
+        p => p.id === window.xdSelectedDetailProduct.id
+    );
+
+    if (item) {
+        item.qty += detailQuantity;
+    } else {
+        cart.push({
+            id: window.xdSelectedDetailProduct.id,
+            qty: detailQuantity
+        });
     }
 
-    const versions = modVersions[product.name];
-    let version = null;
-
-    if (versions) {
-        const select = document.getElementById("modVersion");
-
-        if (!select || !select.value) {
-            alert("Silakan pilih versi Minecraft!");
-            return;
-        }
-
-        version = select.value;
-    }
-
-    directOrder = {
-        id: product.id,
-        qty: detailQuantity || 1,
-        version: version
-    };
+    saveData();
+    renderCart();
 
     closeModal();
     openCheckout();
 }
-
 
 
 /* ===== XDSTORE ADMIN BUTTON ===== */
@@ -1818,56 +1610,3 @@ async function initializeXDAuth() {
 
 /* Jalankan autentikasi */
 initializeXDAuth();
-
-let directOrder = null;
-
-// PILIHAN VERSI MINECRAFT
-let selectedModVersion = "1.21.11";
-
-const modVersions = {
-    "Zsoundify": ["1.21.11", "26.2", "26.3"],
-    "Zcraft": ["1.21.11", "26.2", "26.3"],
-    "Combo Zsound + Zcraft": ["1.21.11", "26.2", "26.3"]
-};
-
-function setupModVersion(productName) {
-    const selector = document.getElementById("versionSelector");
-    const select = document.getElementById("modVersion");
-    const info = document.getElementById("versionInfo");
-
-    if (!selector || !select) return;
-
-    const versions = modVersions[productName];
-
-    if (!versions) {
-        selector.style.display = "none";
-        return;
-    }
-
-    selector.style.display = "block";
-
-    select.innerHTML = versions.map(version => `
-        <option value="${version}">
-            Minecraft ${version}
-        </option>
-    `).join("");
-
-    selectedModVersion = versions[0];
-    select.value = selectedModVersion;
-
-    select.onchange = function() {
-        selectedModVersion = this.value;
-
-        if (info) {
-            info.textContent =
-                "Versi Minecraft yang dipilih: " +
-                selectedModVersion;
-        }
-    };
-
-    if (info) {
-        info.textContent =
-            "Versi Minecraft yang dipilih: " +
-            selectedModVersion;
-    }
-}
